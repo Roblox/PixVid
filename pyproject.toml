@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixvid"
+version = "0.1.0"
+description = "Inference for the PixVid pixel-space video models: a camera-controlled world model and text-to-video models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+# Plain dependencies: with these and PyTorch alone, everything runs on any CUDA GPU (and the tiny test models on CPU).
+dependencies = [
+    "torch>=2.5",
+    "torchvision",
+    "numpy",
+    "safetensors",
+    "huggingface_hub",
+    "transformers",
+    "ftfy",
+    "pillow",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+# The kernel path: custom Blackwell kernels and FlashAttention 4. They need PyTorch 2.12 with CUDA 13, Python 3.11 or
+# newer and a Blackwell GPU (compute capability 10 or newer). Everywhere else PixVid uses plain PyTorch operators, and
+# on Python 3.10 the extra installs nothing. FlashAttention 4 is published only as beta releases, so install with
+# `pip install --pre ".[kernels]"`. See "Kernels" in the README.
+kernels = [
+    'nvidia-cutlass-dsl[cu13]==4.7.0; python_version >= "3.11"',
+    'quack-kernels==0.6.5; python_version >= "3.11"',
+    'flash-attn-4[cu13]==4.0.0b33; python_version >= "3.11"',
+]
+dev = ["ruff"]
+
+[project.scripts]
+pixvid-demo = "pixvid._ui.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pixvid*"]
+
+[tool.setuptools.package-data]
+pixvid = ["presets/**/*", "_ui/static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".venv", "weights", "outputs"]
+
+[tool.ruff.lint]
+select = ["F", "E", "I", "B"]
+ignore = [
+    "B905",  # zip(strict=...) would turn a silent truncation into an error: a behaviour change
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pixvid"]

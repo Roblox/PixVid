@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/.venv/
+.ruff_cache/
+
+# Weights and generated files. Every pattern is anchored to the repository root and has no trailing slash, so tracked
+# files are not caught and a symlinked folder of the same name is ignored too.
+
+# release weights (HF_ID download target)
+/weights
+# downloaded Wan text encoder and tokenizer
+/models
+# other checkpoints
+/checkpoints
+# generated videos and demo output
+/outputs
+# local scratch
+/work
+# weight files wherever they are placed
+*.safetensors
+
+# Misc
+.ipynb_checkpoints/

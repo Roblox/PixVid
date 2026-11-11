@@ -1,0 +1,32 @@
+[
+ {
+  "name": "retriever",
+  "title": "Retriever",
+  "prompt": "A golden retriever runs across a sunny meadow toward the camera, ears flapping, tall grass and wildflowers swaying, slow motion, cinematic lighting."
+ },
+ {
+  "name": "coast",
+  "title": "Coast road",
+  "prompt": "A red vintage convertible drives along a winding coastal road at sunset, waves crashing against the cliffs below, aerial tracking shot."
+ },
+ {
+  "name": "tokyo",
+  "title": "Tokyo rain",
+  "prompt": "A woman in a black coat walks down a rainy Tokyo street at night, neon signs reflecting on the wet pavement, people with umbrellas passing by, handheld camera."
+ },
+ {
+  "name": "reef",
+  "title": "Reef",
+  "prompt": "A sea turtle glides over a vibrant coral reef, schools of small tropical fish swirling around it, sunlight rays filtering through clear blue water."
+ },
+ {
+  "name": "pour",
+  "title": "Latte art",
+  "prompt": "Close-up of a barista pouring steamed milk into a cup of espresso, forming a heart-shaped latte art pattern, warm cafe lighting, shallow depth of field."
+ },
+ {
+  "name": "alps",
+  "title": "Alps",
+  "prompt": "Aerial view flying over snow-capped mountain peaks at sunrise, clouds drifting through the valleys below, golden light on the ridges, epic wide shot."
+ }
+]
