@@ -1,5 +1,7 @@
 # PixVid: Video Generation in Pixel Space
 
+[Paper (arXiv:2611.17336)](https://arxiv.org/abs/2611.17336) | [Project Page](https://chenshuo20.github.io/PixVid/) | [Weights (Hugging Face)](https://huggingface.co/Roblox/PixVid)
+
 PixVid generates video directly in pixel space. It keeps a pretrained latent video diffusion transformer and replaces the VAE with a convolutional head that renders the transformer's output into pixels.
 
 This repository has the inference code and an interactive demo for four PixVid models: a camera-controlled world model (`world-model-5b`, built on Wan2.2-5B) and three text-to-video models (`t2v-14b-480p`, `t2v-14b-960p` and `t2v-1p3b-480p`, built on Wan2.1).
@@ -183,11 +185,14 @@ python scripts/license_headers.py --check
 ## Citation
 
 ```bibtex
-@misc{pixvid,
-  title  = {PixVid: Video Generation in Pixel Space},
-  author = {TODO},
-  year   = {2026},
-  note   = {TODO: add the reference when the paper is public}
+@article{song2026back,
+  title   = {Back to Pixels: Lifting Latent Video Diffusion into Pixel Space},
+  author  = {Song, Yanke and Chen, Shuo and Rockwell, Chris and
+             He, Guande and Liu, Nan and Xie, Desai and
+             Gu, Tianpei and Park, Yong-Hyun and {V S}, Aryan and
+             Menn, Dennis Yuren and Yang, Ming-Hsuan and Huang, Xun},
+  journal = {arXiv preprint arXiv:2611.17336},
+  year    = {2026}
 }
 ```
 
