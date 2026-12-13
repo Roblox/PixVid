@@ -15,7 +15,7 @@ This repository has the inference code and an interactive demo for four PixVid m
 
 ## Installation
 
-PixVid needs Python 3.10 or newer and PyTorch 2.5 or newer. It runs on any CUDA GPU with plain PyTorch operators:
+PixVid needs Python 3.10 or newer and PyTorch 2.10 or newer. It runs on any CUDA GPU with plain PyTorch operators:
 
 ```bash
 git clone https://github.com/Roblox/PixVid.git
@@ -34,7 +34,8 @@ hf download Roblox/PixVid --include "world-model-5b/*" --local-dir weights
 hf download Roblox/PixVid --include "t2v-14b-480p/*" --local-dir weights
 hf download Roblox/PixVid --include "t2v-14b-960p/*" --local-dir weights
 hf download Roblox/PixVid --include "t2v-1p3b-480p/*" --local-dir weights
-hf download Wan-AI/Wan2.1-T2V-14B --include "models_t5_umt5-xxl-enc-bf16.pth" --include "google/umt5-xxl/*" --local-dir weights
+hf download Wan-AI/Wan2.1-T2V-14B models_t5_umt5-xxl-enc-bf16.pth --local-dir weights
+hf download Wan-AI/Wan2.1-T2V-14B --include "google/umt5-xxl/*" --local-dir weights
 ```
 
 Each PixVid folder holds safetensors shards listed in a `model.safetensors.index.json` (a folder with a single `model.safetensors` works too). The tensor names are exactly the names in the model's `state_dict()`, so they load with `strict=True`. Each folder also has a `config.json` that names the model's preset (for example `T2V_14B_480P`) and lists its fields; `from_pretrained` reads it when you do not pass a config. Pass the folder as `model_path`. A single `.safetensors` file works only for an unsharded model.
