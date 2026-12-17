@@ -12,7 +12,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 # Plain dependencies: with these and PyTorch alone, everything runs on any CUDA GPU (and the tiny test models on CPU).
 dependencies = [
-    "torch>=2.5",
+    "torch>=2.10",
     "torchvision",
     "numpy",
     "safetensors",
